@@ -3,7 +3,8 @@ import { Link } from 'react-router';
 import { AuthContext } from '../contexApi/AuthContext';
 
 const Register = () => {
-    const { handelaSignUp}= use(AuthContext)
+    const { handelaSignUp , setUser,}= use(AuthContext)
+    
     const handelRegister =(e)=>{
         e.preventDefault()
         const from =e.target;
@@ -14,7 +15,7 @@ const Register = () => {
         handelaSignUp(email ,password)
         .then((result ) =>{
             const usersign = result.user;
-            console.log(usersign)
+            setUser(usersign)
         })
         .catch(error =>{
             console.log(error)

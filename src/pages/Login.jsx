@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { AuthContext } from '../contexApi/AuthContext';
 
 const Login = () => {
-    const {handelsignin}= use(AuthContext);
+    const {handelsignin , setUser,}= use(AuthContext);
     const  handellogin = (e) =>{
         e.preventDefault()
         const from = e.target;
@@ -12,7 +12,7 @@ const Login = () => {
          handelsignin(email ,password)
          .then((result)=>{
             const userInfo = result.user;
-            console.log(userInfo)
+            setUser(userInfo)
          })
          .then(error=>{
           console.log(error)

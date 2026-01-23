@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { auth } from '../Firebase/firebase';
 
 const Authprovaider = ({ children }) => {
@@ -11,11 +11,24 @@ const Authprovaider = ({ children }) => {
     const handelsignin = (email, password) => {
         return signInWithEmailAndPassword(auth, email, password)
     }
+    const handelSignOut = () => {
+        signOut(auth)
+    }
+    useEffect(() => {
+        const onscript = onAuthStateChanged(auth, (currentUser) => {
+            setUser(currentUser)
+        })
+        return () => {
+            onscript()
+        }
+    }, [])
+
     const userIfo = {
         user,
         setUser,
         handelaSignUp,
         handelsignin,
+        handelSignOut,
     }
     return (
         <AuthContext.Provider value={userIfo}>

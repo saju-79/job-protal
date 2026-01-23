@@ -1,12 +1,21 @@
 import React, { use } from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import Button from './Button';
 import { AuthContext } from '../contexApi/AuthContext';
 
+
 const Navber = () => {
-    const userinfo =  use(AuthContext)
-    console.log(userinfo)
-    const links = <>  
+    const { user, handelSignOut } = use(AuthContext);
+    const handelOut = () => {
+        console.log('dsds')
+        handelSignOut()
+            .then(() => {
+
+            }).catch(erorr => {
+                console.log(erorr)
+            })
+    }
+    const links = <>
         <li className="  flex items-center px-4     ">
             <NavLink className={({ isActive }) => isActive ? ' shadow-none px-3 py-1     text-sm font-bold border-b-2 border-[#176AE590] text-[#176AE5] items-center   p-0 ' : ' text-center text-sm font-bold '} to='/'>Home</NavLink>
         </li>
@@ -43,11 +52,36 @@ const Navber = () => {
                 </ul>
             </div>
             <div className="navbar-end ">
-                <Button value='SignOut'></Button>
-                <div className="flex gap-2  hidden  ">
-                    <Button value='Login'></Button>
-                    <Button value='SignIn'></Button>
-                </div>
+                {
+                    user ? <>
+                        <button onClick={handelOut}>
+                            <a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500 font-bold  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                <span class="relative">SignOut</span>
+                            </a>
+                        </button>
+                    </> : <>
+                        <div className="flex gap-2    ">
+                            <button>
+                                <Link to='/login'>
+                                    <a class="relative rounded px-5 py-2.5 overflow-hidden group border-2 bg-[#404040] font-bold border-green-500 relative hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                        <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                        <span class="relative">Login</span>
+                                    </a>
+                                </Link>
+                            </button>
+                            <button  >
+                                <Link to='/register'>
+                                    <a class="relative    font-bold rounded px-5 py-2.5 overflow-hidden border-2 border-green-500 group font-bold bg-green-500   hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                        <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                        <span class="relative">Register</span>
+                                    </a>
+                                </Link>
+                            </button>
+                        </div>
+                    </>
+                }
+
             </div>
         </div>
     );
