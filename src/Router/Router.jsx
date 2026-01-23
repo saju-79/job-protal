@@ -3,6 +3,7 @@ import Root from "../root/Root";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import Jobs from "../pages/Jobs";
 
  
 
@@ -23,6 +24,10 @@ import Register from "../pages/Register";
                 path:"/register",
                 Component:Register
             },
+            {
+                path:'/jobs',
+                Component:Jobs
+            }
         ]
     }
  ])
