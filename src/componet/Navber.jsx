@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { use } from 'react';
 import { NavLink } from 'react-router';
 import Button from './Button';
+import { AuthContext } from '../contexApi/AuthContext';
 
 const Navber = () => {
+    const userinfo =  use(AuthContext)
+    console.log(userinfo)
     const links = <>  
         <li className="  flex items-center px-4     ">
             <NavLink className={({ isActive }) => isActive ? ' shadow-none px-3 py-1     text-sm font-bold border-b-2 border-[#176AE590] text-[#176AE5] items-center   p-0 ' : ' text-center text-sm font-bold '} to='/'>Home</NavLink>
