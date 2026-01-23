@@ -5,6 +5,7 @@ import { auth } from '../Firebase/firebase';
 
 const Authprovaider = ({ children }) => {
     const [user, setUser] = useState(null);
+    console.log(user)
     const handelaSignUp = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password)
     }

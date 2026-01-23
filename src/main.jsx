@@ -8,7 +8,7 @@ import Authprovaider from './contexApi/Authprovaider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Authprovaider>
+      <Authprovaider>
       <RouterProvider router={router}></RouterProvider>
     </Authprovaider>
   </StrictMode>,

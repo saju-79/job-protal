@@ -4,30 +4,31 @@ import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Jobs from "../pages/Jobs";
+import Private from "../private/Private";
 
- 
 
- export const router =  createBrowserRouter([
+
+export const router = createBrowserRouter([
     {
-        path:'/',
-        Component:Root,
-        children:[
+        path: '/',
+        Component: Root,
+        children: [
             {
-                path:'/' ,
-                Component:Home
+                path: '/',
+                Component: Home
             },
             {
-                path:'/login',
-                Component:Login,
+                path: '/login',
+                Component: Login,
             },
             {
-                path:"/register",
-                Component:Register
+                path: "/register",
+                Component: Register
             },
             {
-                path:'/jobs',
-                Component:Jobs
+                path: '/jobs',
+                element: <Jobs></Jobs>
             }
         ]
     }
- ])
+])

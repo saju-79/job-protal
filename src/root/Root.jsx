@@ -5,9 +5,9 @@ import Footer from '../componet/Footer';
 
 const Root = () => {
     return (
-        <div>
+        <div className=''>
             <Navber></Navber>
-            <Outlet></Outlet>
+            <div className="mx-auto w-11/12">  <Outlet></Outlet></div>
             <Footer></Footer>
         </div>
     );
