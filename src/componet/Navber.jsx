@@ -54,12 +54,18 @@ const Navber = () => {
             <div className="navbar-end ">
                 {
                     user ? <>
-                        <button onClick={handelOut}>
-                            <a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500 font-bold  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
-                                <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
-                                <span class="relative">SignOut</span>
-                            </a>
-                        </button>
+                        <div className="flex gap-2 mr-2">
+                            <img
+                                className='w-14 h-14 rounded-full'
+                                src={user.photoURL} alt="" />
+                            <button onClick={handelOut}>
+                                <a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500 font-bold  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                    <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                    <span class="relative">SignOut</span>
+                                </a>
+                            </button>
+
+                        </div>
                     </> : <>
                         <div className="flex gap-2    ">
                             <button>

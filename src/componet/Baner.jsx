@@ -49,7 +49,7 @@ const Baner = () => {
                     <motion.img
                         src="https://i.ibb.co.com/j9pp7Kj9/pexels-fauxels-3184419.jpg" alt=""
                         animate={{ x: [150, 220, 150] }}
-                        transition={{ duration: 10,delay:2, repeat: Infinity }}
+                        transition={{ duration: 10, delay: 2, repeat: Infinity }}
                         className="h-65 sm:h-70 lg:h-96 xl:h-112 2xl:h-128 border-s-8 border-b-8 border-[#09982F] rounded-t-4xl rounded-br-4xl  object-cover" />
                 </div>
             </div>

@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { auth } from '../Firebase/firebase';
 import Loding from './Loding';
 
 const Authprovaider = ({ children }) => {
+    const provider = new GoogleAuthProvider();
     const [user, setUser] = useState(null);
     const[loding , setLoding] = useState(true);
     console.log(user)
@@ -20,6 +21,9 @@ const Authprovaider = ({ children }) => {
     const handelSignOut = () => {
         setLoding(true)
         signOut(auth)
+    }
+    const LigonGoogle = ()=>{
+                signInWithPopup(auth ,provider)
     }
     useEffect(() => {
         const onscript = onAuthStateChanged(auth, (currentUser) => {
@@ -38,6 +42,7 @@ const Authprovaider = ({ children }) => {
         handelaSignUp,
         handelsignin,
         handelSignOut,
+        LigonGoogle,
     }
      if (loding) {
         return <Loding></Loding>
