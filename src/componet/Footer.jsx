@@ -7,7 +7,7 @@ const Footer = () => {
     return (
        <div className='  w-11/12 mx-auto my-10 py-8 '>
                 <div className="flex justify-between">
-                    <img className='w-5 h-10 md:w-10 md:h-15 lg:w-15 lg:h-20' src="/logo.png" alt="" />
+                    <img className='w-5 h-10 md:w-10 md:h-15 lg:w-15 lg:h-20' src="/public/logo.png" alt="" />
                     <p></p>
                 </div> 
               <div className=" flex     md:flex md:justify-between  lg:flex lg:justify-between gap-5  ">

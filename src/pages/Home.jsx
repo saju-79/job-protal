@@ -1,12 +1,14 @@
 // import React, { use } from 'react';
 
+import Baner from "../componet/Baner";
+
 
 
 const Home = () => {
     
     return (
         <div>
-           home 
+          <Baner></Baner>
         </div>
     );
 };
