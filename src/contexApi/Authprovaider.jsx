@@ -3,12 +3,13 @@ import { AuthContext } from './AuthContext';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { auth } from '../Firebase/firebase';
 import Loding from './Loding';
+import axios from 'axios';
 
 const Authprovaider = ({ children }) => {
     const provider = new GoogleAuthProvider();
     const [user, setUser] = useState(null);
     const[loding , setLoding] = useState(true);
-    console.log(user)
+    // console.log(user)
     
     const handelaSignUp = (email, password) => {
         setLoding(true)
@@ -29,6 +30,22 @@ const Authprovaider = ({ children }) => {
         const onscript = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser)
             setLoding(false)
+            // console.log(currentUser.email)
+            if(currentUser.email){
+                const userData = {email:currentUser?.email};
+              
+                axios.post('http://localhost:3000/jwt',userData)
+                .then(res =>{
+                    console.log(res.data)
+                    const token = res.data.token;
+                    console.log('asiiiiiiiiii',token)
+                    // localStorage.setItem('token' , token)
+                })
+                .catch(eror=>{
+                    console.log(eror)
+                })
+
+            }
         })
         return () => {
             onscript()

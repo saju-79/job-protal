@@ -59,9 +59,9 @@ const Navber = () => {
                                 className='w-14 h-14 rounded-full'
                                 src={user.photoURL} alt="" />
                             <button onClick={handelOut}>
-                                <a class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500 font-bold  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
-                                    <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
-                                    <span class="relative">SignOut</span>
+                                <a className="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500 font-bold  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                    <span className="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                    <span className="relative">SignOut</span>
                                 </a>
                             </button>
 
@@ -70,17 +70,17 @@ const Navber = () => {
                         <div className="flex gap-2    ">
                             <button>
                                 <Link to='/login'>
-                                    <a class="relative rounded px-5 py-2.5 overflow-hidden group border-2 bg-[#404040] font-bold border-green-500 relative hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
-                                        <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
-                                        <span class="relative">Login</span>
+                                    <a className="relative rounded px-5 py-2.5 overflow-hidden group border-2 bg-[#404040] font-bold border-green-500 relative hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                        <span className="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                        <span className="relative">Login</span>
                                     </a>
                                 </Link>
                             </button>
                             <button  >
                                 <Link to='/register'>
-                                    <a class="relative    font-bold rounded px-5 py-2.5 overflow-hidden border-2 border-green-500 group font-bold bg-green-500   hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
-                                        <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
-                                        <span class="relative">Register</span>
+                                    <a className="relative    font-bold rounded px-5 py-2.5 overflow-hidden border-2 border-green-500 group font-bold bg-green-500   hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
+                                        <span className="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+                                        <span className="relative">Register</span>
                                     </a>
                                 </Link>
                             </button>

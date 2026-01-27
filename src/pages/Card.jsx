@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Card = ({ data }) => {
-    console.log(data)
+    // console.log(data)
     const { company_logo, company, category, applicationDeadline, description, status, salaryRange } = data;
     return (
         <div className="rounded-md shadow-md w-full dark:bg-gray-50 dark:text-gray-800">
